@@ -1,0 +1,6 @@
+{
+  "name": "Timberwolf Plumbing Ltd.",
+  "description": "Professional residential and commercial plumbing (RSE 306A) serving Halton Region, Burlington, Oakville, Milton, Hamilton, and Ancaster.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
