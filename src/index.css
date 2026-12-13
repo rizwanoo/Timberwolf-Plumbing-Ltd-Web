@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --color-timber-charcoal: #17191B;
+  --color-wolf-black: #0C0D0F;
+  --color-arctic-white: #F7F8F8;
+  --color-wolf-silver: #B9C0C6;
+  --color-timber-orange: #F07832;
+  --color-burnt-copper: #C76632;
+  --color-steel-grey: #77818A;
+  --color-ice-grey: #EEF1F3;
+  --color-cool-white: #F8F9FA;
+  --color-soft-silver: #E3E7EA;
+  --color-deep-charcoal: #202428;
+
+  --font-display: "Barlow", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #202428;
+    background-color: #0C0D0F;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Borderless Timberwolf CTA with animated underline & arrow drift */
+.tw-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0.65rem 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 44px;
+}
+
+.tw-cta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.25rem;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  transform: scaleX(0.28);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tw-cta:hover::after,
+.tw-cta:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.tw-cta .tw-cta-arrow {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tw-cta:hover .tw-cta-arrow,
+.tw-cta:focus-visible .tw-cta-arrow {
+  transform: translateX(6px);
+}
+
+/* Nav link animated hairline underline */
+.tw-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tw-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.2rem;
+  width: 100%;
+  height: 2px;
+  background-color: #F07832;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tw-nav-link:hover::after,
+.tw-nav-link:focus-visible::after,
+.tw-nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Tabular numbers utility */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
